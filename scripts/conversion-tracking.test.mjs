@@ -191,10 +191,10 @@ for (const origin of ["http://wyedesign.co.uk", "http://www.wyedesign.co.uk", "h
   });
 }
 
-test("canonical HTTPS is not redirected and retains low-cache HTML headers", () => {
+test("canonical HTTPS is not redirected", () => {
   const result = middleware(middlewareRequest("https://wyedesign.co.uk/contact"));
   assert.equal(result.status, 200);
-  assert.equal(result.headers.get("Cache-Control"), "public, max-age=0, no-cache, must-revalidate");
+  assert.equal(result.location, undefined);
 });
 
 for (const origin of ["http://localhost:8787", "http://127.0.0.1:8787", "http://wyevalley.workers.dev"]) {

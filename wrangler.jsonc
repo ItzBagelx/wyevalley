@@ -1,12 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wyevalley",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-07-09",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
+  },
+  // Serve static pages from Cloudflare's edge without running the Worker.
+  // What may be stored is decided in worker.mjs.
+  "cache": {
+    "enabled": true
   },
   "observability": {
     "enabled": true

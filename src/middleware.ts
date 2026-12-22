@@ -2,20 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 const preferredHost = "wyedesign.co.uk";
 const alternateHost = `www.${preferredHost}`;
-const cacheablePages = new Set([
-  "/",
-  "/about",
-  "/contact",
-  "/pricing",
-  "/privacy-policy",
-  "/small-business-web-design",
-  "/terms",
-  "/web-design-hereford",
-  "/website-cost-guide",
-  "/website-hosting-maintenance",
-  "/websites-for-trades",
-  "/work",
-]);
 
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
@@ -31,19 +17,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(destination, 301);
   }
 
-  const response = NextResponse.next();
-
-  if (
-    (request.method === "GET" || request.method === "HEAD") &&
-    cacheablePages.has(request.nextUrl.pathname)
-  ) {
-    response.headers.set(
-      "Cache-Control",
-      "public, max-age=0, no-cache, must-revalidate",
-    );
-  }
-
-  return response;
+  // Page cache headers are set in worker.mjs.
+  return NextResponse.next();
 }
 
 export const config = {
