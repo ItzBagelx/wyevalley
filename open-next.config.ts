@@ -6,6 +6,7 @@ import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incre
 // binding is necessary.
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
-  // Answer prerendered routes before loading the Next server (faster cold starts).
-  enableCacheInterception: true,
+  // Keep off: with Next 16 it made browsers re-request every visible link in an
+  // endless loop (seen in production on 22 December 2026).
+  enableCacheInterception: false,
 });
